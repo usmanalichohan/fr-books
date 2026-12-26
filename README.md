@@ -1,91 +1,68 @@
-<div align="center">
-	<a href="https://frappe.io/books">
-		<img src="./frappe_books/public/pwa/icon.svg" alt="Frappe Books logo" height="80px" width="80px"/>
-	</a>
-	<h2>Frappe Books</h2>
-	<p>Modern Accounting Made Simple</p>
+# eNX-Books
 
-[![Database compatibility](https://github.com/frappe/frappe-books/actions/workflows/database-tests.yml/badge.svg)](https://github.com/frappe/frappe-books/actions/workflows/database-tests.yml)
-[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](license.txt)
+*Simple operations. Trusted records. Built for Indonesian business.*  
+*Operasional sederhana. Pencatatan terpercaya. Dibangun untuk bisnis Indonesia.*
 
-</div>
+**EN** — **eNX-Books** is a unified point-of-sale and business operations platform for growing outlets and service businesses — bringing sales, kitchen operations, invoicing, inventory, and Indonesian accounting workflows into one connected system.
 
-<div align="center">
-	<img src="./docs/images/desktop-dashboard.png" alt="Frappe Books dashboard"/>
-</div>
+**ID** — **eNX-Books** adalah platform point-of-sale dan operasional bisnis terpadu untuk outlet dan usaha jasa yang terus berkembang — menyatukan penjualan, operasional dapur, penagihan, inventori, serta alur akuntansi Indonesia dalam satu sistem yang terhubung.
 
-<div align="center">
-	<a href="https://frappe.io/books">Website</a>
-	-
-	<a href="https://docs.frappe.io/books">Documentation</a>
-	-
-	<a href="https://github.com/frappe/books">Desktop App</a>
-</div>
+## Vision | Visi
 
-## Frappe Books
+**EN**  
+Build a trusted, practical business platform that helps teams serve customers faster, keep records clear, and stay aligned with local accounting and tax compliance needs.
 
-Open-source accounting for small businesses and freelancers, built on the Frappe Framework.
+**ID**  
+Membangun platform bisnis yang terpercaya dan praktis untuk membantu tim melayani pelanggan lebih cepat, menjaga pencatatan tetap rapi, serta tetap selaras dengan kebutuhan akuntansi dan kepatuhan pajak di Indonesia.
 
-### Motivation
+## Core Capabilities | Kemampuan Utama
 
-Frappe Books started as a desktop app that keeps one company in one file on one computer. This app puts the same Books interface on a Frappe site. Your team signs in from a browser on any computer or phone. Frappe controls users, roles, and permissions, and your data stays on your own server.
+- **Fast POS & Checkout | POS & Kasir Cepat** — EN: Quick billing, order handling, and day-to-day sales operations across outlets. ID: Penagihan cepat, penanganan pesanan, dan operasional penjualan harian di berbagai outlet.
+- **Kitchen Display & Order Flow | Kitchen Display & Alur Pesanan** — EN: Clear kitchen coordination for faster preparation and smoother service. ID: Koordinasi dapur yang jelas untuk persiapan lebih cepat dan layanan lebih lancar.
+- **Interactive Floor Plan | Denah Meja Interaktif** — EN: Visual table and space management for dine-in and outlet operations. ID: Pengelolaan meja dan area secara visual untuk operasional dine-in dan outlet.
+- **Invoicing & Customer Billing | Faktur & Penagihan Pelanggan** — EN: Professional invoices, payment tracking, and cleaner commercial records. ID: Faktur profesional, pelacakan pembayaran, dan pencatatan transaksi yang lebih rapi.
+- **Inventory & Stock Control | Inventori & Kendali Stok** — EN: Product visibility, stock movement awareness, and better control over daily operations. ID: Visibilitas produk, pemantauan pergerakan stok, dan kendali operasional harian yang lebih baik.
+- **Accounting & Financial Records | Akuntansi & Pencatatan Keuangan** — EN: Indonesian SAK EMKM double-entry accounting workflows for clear, structured books. ID: Alur akuntansi pembukuan berpasangan SAK EMKM Indonesia untuk pembukuan yang jelas dan terstruktur.
+- **Tax Compliance Readiness | Kesiapan Kepatuhan Pajak** — EN: Support for DJP Coretax-oriented tax compliance workflows. ID: Dukungan alur kepatuhan pajak yang selaras dengan arah DJP Coretax.
+- **Multi-Outlet Operations | Operasional Multi-Outlet** — EN: Centralized visibility for businesses running more than one outlet or workspace. ID: Visibilitas terpusat untuk bisnis yang menjalankan lebih dari satu outlet atau workspace.
 
-### Key Features
+## Built for F&B and Retail Outlets | Dibangun untuk Outlet F&B dan Ritel
 
-- **Accounting**: Double-entry ledger, chart of accounts, journal entries, and the General Ledger, Profit and Loss, Balance Sheet, and Trial Balance reports.
-- **Sales and Purchases**: Quotations, invoices, payments, and returns, with a print format for each document.
-- **Inventory**: Stock entries, delivery notes, purchase receipts, batches, serial numbers, and FIFO valuation, with the Stock Ledger and Stock Balance reports.
-- **Point of Sale**: POS shifts, checkout, barcode scanning, pricing rules, coupons, and loyalty points.
-- **Phone App**: A phone layout with bottom tabs. Install it from the browser to your home screen.
-- **Regional**: India GST with the GSTR-1 and GSTR-2 reports, Swiss fields, and translations for more than 15 languages.
+**EN**  
+eNX-Books fits businesses where speed, order accuracy, and daily control matter. It supports food & beverage and retail teams from front counter to back office, with workflows that keep service moving and records dependable.
 
-<div align="center">
-	<img src="./docs/images/desktop-invoice.png" alt="Sales invoice"/>
-	<img src="./docs/images/desktop-pos.png" alt="Point of Sale"/>
-	<img src="./docs/images/desktop-profit-and-loss.png" alt="Profit and Loss report"/>
-	<img src="./docs/images/desktop-dark.png" alt="Dashboard in dark mode"/>
-	<img src="./docs/images/desktop-print.png" alt="Printed sales invoice" width="600"/>
-</div>
+**ID**  
+eNX-Books cocok untuk bisnis yang mengutamakan kecepatan, ketepatan pesanan, dan kendali operasional harian. Platform ini mendukung tim F&B dan ritel dari meja kasir hingga back office, dengan alur kerja yang menjaga layanan tetap berjalan dan pencatatan tetap dapat diandalkan.
 
-### On Your Phone
+**Use cases | Contoh penggunaan**
+- **Restaurants & Cafes | Restoran & Kafe** — EN: Dine-in orders, table service, kitchen coordination, and checkout in one flow. ID: Pesanan dine-in, layanan meja, koordinasi dapur, dan pembayaran dalam satu alur.
+- **Quick Service & Takeaway | Layanan Cepat & Takeaway** — EN: Fast order entry, payment, and receipt handling for high-volume counters. ID: Input pesanan cepat, pembayaran, dan penanganan struk untuk kasir dengan volume tinggi.
+- **Retail Counters & Shops | Konter & Toko Ritel** — EN: Product sales, invoicing, stock visibility, and daily transaction records. ID: Penjualan produk, penagihan, visibilitas stok, dan pencatatan transaksi harian.
+- **Multi-Branch Businesses | Bisnis Multi-Cabang** — EN: Consistent operations and oversight across outlets/workspaces. ID: Operasional dan pengawasan yang konsisten lintas outlet/workspace.
 
-<table align="center">
-	<tr>
-		<td><img src="./docs/images/phone-dashboard.png" alt="Dashboard on a phone" width="180"/></td>
-		<td><img src="./docs/images/phone-invoice.png" alt="Sales invoice on a phone" width="180"/></td>
-		<td><img src="./docs/images/phone-pos-cart.png" alt="Point of Sale cart on a phone" width="180"/></td>
-		<td><img src="./docs/images/phone-profit-and-loss.png" alt="Profit and Loss on a phone" width="180"/></td>
-	</tr>
-</table>
+## Operational Clarity | Kejelasan Operasional
 
-### Under the Hood
+- **Outlet-ready workflows | Alur siap outlet** — EN: Support for front-of-house service, kitchen execution, and management oversight. ID: Dukungan untuk layanan front-of-house, eksekusi dapur, dan pengawasan manajemen.
+- **Connected business records | Pencatatan bisnis terhubung** — EN: Sales, inventory, invoices, and accounting stay linked. ID: Penjualan, inventori, faktur, dan akuntansi tetap saling terhubung.
+- **Workspace-based control | Kendali berbasis workspace** — EN: Structured access for teams and business environments. ID: Akses terstruktur untuk tim dan lingkungan bisnis.
+- **Reliable record keeping | Pencatatan yang andal** — EN: Clear transaction trails for review, reporting, and compliance support. ID: Jejak transaksi yang jelas untuk peninjauan, pelaporan, dan dukungan kepatuhan.
 
-- [**Frappe Framework**](https://github.com/frappe/frappe): A full-stack web application framework written in Python and JavaScript. It gives Books its database layer, user authentication, permissions, and a REST API.
+## Indonesian Accounting & Tax Alignment | Kesesuaian Akuntansi & Pajak Indonesia
 
-- [**Frappe UI**](https://github.com/frappe/frappe-ui): A Vue-based UI library for single-page apps on the Frappe Framework. The Books interface at `/books` uses its components on desktop and on phones.
+**EN**  
+eNX-Books is designed to support Indonesian business practices and compliance expectations.
 
-## Learning and Community
+**ID**  
+eNX-Books dirancang untuk mendukung praktik bisnis dan ekspektasi kepatuhan di Indonesia.
 
-1. [Documentation](https://docs.frappe.io/books): The user guide for Frappe Books.
-2. [Telegram Group](https://t.me/frappebooks): Talk with other Frappe Books users.
-3. [Frappe Forum](https://discuss.frappe.io): Ask questions about the Frappe Framework and its apps.
+- **SAK EMKM** — EN: Double-entry accounting structure suited for small and medium business record keeping. ID: Struktur akuntansi pembukuan berpasangan yang sesuai untuk pencatatan usaha kecil dan menengah.
+- **DJP Coretax** — EN: Tax workflow support aligned with Indonesia's Coretax direction. ID: Dukungan alur pajak yang selaras dengan arah Coretax di Indonesia.
 
-## Contributing
+## Compliance & Trust | Kepatuhan & Kepercayaan
 
-1. [Report an Issue](https://github.com/frappe/frappe-books/issues)
-2. [Report a Security Vulnerability](https://frappe.io/security)
+- **Clear transaction trails | Jejak transaksi jelas** — EN: Support for audit-friendly business records. ID: Dukungan pencatatan bisnis yang ramah audit.
+- **Controlled access | Akses terkontrol** — EN: Role and workspace-oriented access for safer operations. ID: Akses berbasis peran dan workspace untuk operasional yang lebih aman.
+- **Data handling discipline | Disiplin penanganan data** — EN: Operational workflows designed with business continuity and record integrity in mind. ID: Alur operasional dirancang dengan mempertimbangkan keberlanjutan bisnis dan integritas pencatatan.
 
-## License
-
-[AGPL-3.0-only](license.txt)
-
-<br />
-<br />
-<div align="center" style="padding-top: 0.75rem;">
-	<a href="https://frappe.io" target="_blank">
-		<picture>
-			<source media="(prefers-color-scheme: dark)" srcset="https://frappe.io/files/Frappe-white.png">
-			<img src="https://frappe.io/files/Frappe-black.png" alt="Frappe Technologies" height="28"/>
-		</picture>
-	</a>
-</div>
+> **EN** — Compliance outcomes depend on implementation, business controls, and official regulatory processes. eNX-Books provides capabilities to support alignment; compliance remains an organizational responsibility.  
+> **ID** — Hasil kepatuhan bergantung pada implementasi, kontrol bisnis, dan proses regulasi resmi. eNX-Books menyediakan kapabilitas untuk mendukung kesesuaian; kepatuhan tetap menjadi tanggung jawab organisasi.
