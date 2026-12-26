@@ -71,6 +71,10 @@ export function getDateRangePresets(
   const today = DateTime.fromJSDate(date).startOf('day');
   const month = today.startOf('month');
   const presets: [string, DateTime, DateTime][] = [
+    [t`Today`, today, today],
+    [t`Yesterday`, today.minus({ days: 1 }), today.minus({ days: 1 })],
+    [t`Last 7 days`, today.minus({ days: 6 }), today],
+    [t`Last 30 days`, today.minus({ days: 29 }), today],
     [t`This month`, month, month.endOf('month')],
     [t`Last month`, month.minus({ months: 1 }), month.minus({ days: 1 })],
   ];

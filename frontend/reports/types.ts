@@ -1,6 +1,6 @@
 import { BaseField, FieldType, RawValue } from 'schemas/types';
 
-export type ExportExtension = 'csv' | 'json';
+export type ExportExtension = 'csv' | 'json' | 'xlsx';
 
 export interface ReportCell {
   bold?: boolean;

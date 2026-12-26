@@ -1,5 +1,6 @@
 """Report files, which the server makes for users who may export the report."""
 
+import base64
 import json
 from decimal import ROUND_HALF_UP, Decimal
 
@@ -26,8 +27,8 @@ def export_report(report_name: str, filters: dict, file_format: str, title: str 
 
 	As Desk's report export, the user must be able to export the report's doctype.
 	"""
-	if file_format not in ("csv", "json"):
-		frappe.throw(_("Reports export as CSV or JSON."))
+	if file_format not in ("csv", "json", "xlsx"):
+		frappe.throw(_("Reports export as CSV, JSON, or XLSX."))
 	frappe.permissions.can_export(
 		frappe.get_cached_value("Report", report_name, "ref_doctype"), raise_exception=True
 	)
@@ -37,17 +38,49 @@ def export_report(report_name: str, filters: dict, file_format: str, title: str 
 	columns = [column for column in result["columns"] if not column.get("hidden")]
 	if file_format == "csv":
 		return _csv(columns, result["result"])
+	if file_format == "xlsx":
+		return _xlsx(columns, result["result"], title or report_name)
 	return _json(columns, result["result"], filters, title or report_name)
+
+
+def _sanitize_csv_text(text: str) -> str:
+	"""Prefix leading spreadsheet formula triggers with an apostrophe to prevent formula injection."""
+	if text and text[0] in ("=", "+", "-", "@", "\t", "\r"):
+		return f"'{text}"
+	return text
 
 
 def _csv(columns, rows):
 	"""A header of labels, then a line for each row; a blank row separates groups."""
 	precisions = _precisions()
-	lines = [[column["label"] for column in columns]]
+	lines = [[_sanitize_csv_text(str(column["label"])) for column in columns]]
 	lines += [
-		[_value(column, row.get(column["fieldname"]), precisions) for column in columns] for row in rows
+		[
+			_sanitize_csv_text(val) if isinstance((val := _value(column, row.get(column["fieldname"]), precisions)), str) else val
+			for column in columns
+		]
+		for row in rows
 	]
 	return to_csv(lines)
+
+
+def _xlsx(columns, rows, title: str) -> str:
+	"""Return a base64-encoded XLSX workbook built via Frappe's make_xlsx helper."""
+	from frappe.utils.xlsxutils import make_xlsx
+
+	precisions = _precisions()
+	sheet_rows = [[_sanitize_csv_text(str(column["label"])) for column in columns]]
+	for row in rows:
+		sheet_rows.append(
+			[
+				_sanitize_csv_text(val)
+				if isinstance((val := _value(column, row.get(column["fieldname"]), precisions)), str)
+				else val
+				for column in columns
+			]
+		)
+	xlsx_file = make_xlsx(sheet_rows, sheet_name=(title or "Report")[:31])
+	return base64.b64encode(xlsx_file.getvalue()).decode("ascii")
 
 
 def _json(columns, rows, filters, title):

@@ -1,7 +1,10 @@
 import { BalanceSheet } from './BalanceSheet/BalanceSheet';
+import { Daybook } from './Daybook/Daybook';
 import { GeneralLedger } from './GeneralLedger/GeneralLedger';
 import { GSTR1 } from './GoodsAndServiceTax/GSTR1';
 import { GSTR2 } from './GoodsAndServiceTax/GSTR2';
+import { GrossProfitByItem } from './GrossProfit/GrossProfit';
+import { PosShifts } from './PosShifts/PosShifts';
 import { ProfitAndLoss } from './ProfitAndLoss/ProfitAndLoss';
 import { TrialBalance } from './TrialBalance/TrialBalance';
 import { StockBalance } from './inventory/StockBalance';
@@ -12,6 +15,9 @@ export const reports = {
   ProfitAndLoss,
   BalanceSheet,
   TrialBalance,
+  Daybook,
+  PosShifts,
+  GrossProfitByItem,
   GSTR1,
   GSTR2,
   StockLedger,

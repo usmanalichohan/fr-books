@@ -23,7 +23,7 @@ export function getExportActions<T extends Report>(
     return [];
   }
 
-  const exportExtension = ['csv', 'json'] as ExportExtension[];
+  const exportExtension = ['csv', 'xlsx', 'json'] as ExportExtension[];
   return exportExtension.map((ext) => ({
     group: t`Export`,
     label: ext.toUpperCase(),
@@ -41,6 +41,24 @@ export async function exportReport(
 ) {
   try {
     const data = await getServerExport(extension, report);
+    if (extension === 'xlsx') {
+      const binary = atob(data);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      const blob = new Blob([bytes], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${report.reportName}.xlsx`;
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast({ message: t`Export successful`, type: 'success' });
+      return;
+    }
     saveExportData(data, `${report.reportName}.${extension}`);
   } catch (error) {
     await handleErrorWithDialog(error, undefined, true);

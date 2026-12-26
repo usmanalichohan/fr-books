@@ -61,3 +61,6 @@ frontend/playwright-report/
 
 # Aider AI Chat
 .aider*
+
+# Local safety backups
+backup/

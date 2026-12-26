@@ -22,6 +22,7 @@
   "per_billed",
   "per_returned",
   "return_against",
+  "restock_on_return",
   "amended_from",
   "company"
  ],
@@ -145,6 +146,14 @@
    "fieldtype": "Link",
    "label": "Return Against",
    "options": "Books Purchase Receipt"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:doc.return_against || doc.is_return",
+   "description": "Uncheck for damaged or scrap returns that should not adjust sellable stock.",
+   "fieldname": "restock_on_return",
+   "fieldtype": "Check",
+   "label": "Restock Returned Items"
   },
   {
    "fieldname": "amended_from",

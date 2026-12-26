@@ -193,6 +193,8 @@ class StockTransferController(StatusMixin, PartyDocumentMixin, StockTransactionC
 		invoice_transfer.update_original_billed_status(self)
 
 	def transfer_rows(self):
+		if self.return_against and self.get("restock_on_return") == 0:
+			return []
 		rows = []
 		for row in self.items:
 			if self.transfer_type == "sales":

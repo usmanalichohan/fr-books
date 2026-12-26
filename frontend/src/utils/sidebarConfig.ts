@@ -165,6 +165,9 @@ const REPORT_ICONS: Record<string, string> = {
   TrialBalance: 'lucide-scale',
   ProfitAndLoss: 'lucide-activity',
   BalanceSheet: 'lucide-chart-pie',
+  Daybook: 'lucide-book-open',
+  PosShifts: 'lucide-clock',
+  GrossProfitByItem: 'lucide-trending-up',
   StockBalance: 'lucide-boxes',
   StockLedger: 'lucide-list',
 };
@@ -194,6 +197,24 @@ function getBooksReportItems(): SidebarItem[] {
       name: 'trial-balance',
       icon: REPORT_ICONS.TrialBalance,
       route: '/report/TrialBalance',
+    },
+    {
+      label: t`Daybook`,
+      name: 'daybook',
+      icon: REPORT_ICONS.Daybook,
+      route: '/report/Daybook',
+    },
+    {
+      label: t`POS Shifts`,
+      name: 'pos-shifts',
+      icon: REPORT_ICONS.PosShifts,
+      route: '/report/PosShifts',
+    },
+    {
+      label: t`Gross Profit by Item`,
+      name: 'gross-profit-by-item',
+      icon: REPORT_ICONS.GrossProfitByItem,
+      route: '/report/GrossProfitByItem',
     },
     {
       label: t`Stock Ledger`,
