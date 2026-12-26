@@ -396,11 +396,56 @@ def get_payments_to_cancel(doctype: str, name: str) -> list[dict]:
 	return [{"doctype": "Books Payment Entry", "name": payment, "docstatus": 1} for payment in payments]
 
 
+def allocate_header_discount(amounts, discount_amount, currency=None):
+	"""Prorate a whole-invoice discount across line amounts, placing the rounding residual on the last non-zero row."""
+	target = rounded(as_decimal(discount_amount), currency)
+	decimals = [as_decimal(a) for a in amounts]
+	total = sum_decimal(decimals)
+	if not target or not total:
+		return [as_decimal(0) for _ in decimals]
+	last_nonzero = max(i for i, amt in enumerate(decimals) if amt != 0)
+	allocated = []
+	running = as_decimal(0)
+	for i, amt in enumerate(decimals):
+		if i == last_nonzero:
+			share = rounded(target - running, currency)
+		elif amt == 0:
+			share = as_decimal(0)
+		else:
+			share = rounded(target * amt / total, currency)
+			running += share
+		allocated.append(share)
+	return allocated
+
+
+def _apply_header_discount(invoice):
+	"""Reduce each line's net_amount proportionally when an invoice-level pre-tax discount is set."""
+	gross_net = sum_decimal(row.amount for row in invoice.items)
+	pct = as_decimal(invoice.get("additional_discount_percentage"))
+	amt = as_decimal(invoice.get("additional_discount_amount"))
+	if not pct and not amt:
+		return
+	currency = invoice.get("currency")
+	if pct:
+		amt = rounded(gross_net * pct / 100, currency)
+		invoice.additional_discount_amount = amt
+	# Clamp discount magnitude so net never flips sign across a single sign convention.
+	max_abs = abs(gross_net)
+	sign = -1 if gross_net < 0 else 1
+	clamped = min(abs(amt), max_abs) * sign
+	shares = allocate_header_discount([row.amount for row in invoice.items], clamped, currency)
+	for row, share in zip(invoice.items, shares, strict=True):
+		row.net_amount = rounded(as_decimal(row.amount) - share, currency)
+		if as_decimal(row.qty):
+			row.net_rate = field_rounded(row, "net_rate", row.net_amount / as_decimal(row.qty))
+
+
 def calculate_invoice(invoice):
-	"""Price each row, then set the taxes and the totals."""
+	"""Price each row, apply any header discount, then set the taxes and the totals."""
 	for row in invoice.items:
 		_calculate_row(invoice, row)
-	invoice.net_total = sum_decimal(row.amount for row in invoice.items)
+	_apply_header_discount(invoice)
+	invoice.net_total = sum_decimal(row.net_amount for row in invoice.items)
 	calculation = calculate_taxes(invoice)
 	discount = _after_tax_discount(invoice, calculation) if invoice.discount_after_tax else 0
 	_calculate_totals(invoice, discount)

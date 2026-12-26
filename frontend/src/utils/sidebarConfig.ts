@@ -165,7 +165,10 @@ const REPORT_ICONS: Record<string, string> = {
   TrialBalance: 'lucide-scale',
   ProfitAndLoss: 'lucide-activity',
   BalanceSheet: 'lucide-chart-pie',
+  CashFlow: 'lucide-waves',
+  ArApAging: 'lucide-hourglass',
   Daybook: 'lucide-book-open',
+  PosSummary: 'lucide-shopping-bag',
   PosShifts: 'lucide-clock',
   GrossProfitByItem: 'lucide-trending-up',
   StockBalance: 'lucide-boxes',
@@ -193,6 +196,18 @@ function getBooksReportItems(): SidebarItem[] {
       route: '/report/BalanceSheet',
     },
     {
+      label: t`Cash Flow`,
+      name: 'cash-flow',
+      icon: REPORT_ICONS.CashFlow,
+      route: '/report/CashFlow',
+    },
+    {
+      label: t`AR/AP Aging`,
+      name: 'ar-ap-aging',
+      icon: REPORT_ICONS.ArApAging,
+      route: '/report/ArApAging',
+    },
+    {
       label: t`Trial Balance`,
       name: 'trial-balance',
       icon: REPORT_ICONS.TrialBalance,
@@ -203,6 +218,12 @@ function getBooksReportItems(): SidebarItem[] {
       name: 'daybook',
       icon: REPORT_ICONS.Daybook,
       route: '/report/Daybook',
+    },
+    {
+      label: t`POS Summary`,
+      name: 'pos-summary',
+      icon: REPORT_ICONS.PosSummary,
+      route: '/report/PosSummary',
     },
     {
       label: t`POS Shifts`,

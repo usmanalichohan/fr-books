@@ -24,10 +24,23 @@ TEMPLATE_ROW_FIELDS = (
 	"account_head",
 	"description",
 	"rate",
+	"included_in_print_rate",
 	"tax_amount",
 	"category",
 	"add_deduct_tax",
 )
+
+
+def extract_tax_inclusive(gross, rate, currency=None):
+	"""Split a tax-inclusive gross amount into (net_base, tax_amount) where net_base + tax_amount == gross."""
+	gross_dec = as_decimal(gross)
+	rate_dec = as_decimal(rate)
+	if not rate_dec:
+		return rounded(gross_dec, currency), as_decimal(0)
+	divisor = 1 + rate_dec / 100
+	net_base = rounded(gross_dec / divisor, currency)
+	tax_amount = rounded(gross_dec, currency) - net_base
+	return net_base, tax_amount
 
 
 def set_taxes(invoice):
@@ -113,7 +126,8 @@ class TaxCalculation:
 		for tax, amounts in zip(self.invoice.taxes, self.amounts, strict=True):
 			amount = self._actual(tax) if tax.charge_type == "Actual" else sum_decimal(amounts.values())
 			amount = rounded(amount, self.currency)
-			total += amount
+			if not cint(tax.get("included_in_print_rate")):
+				total += amount
 			yield tax, amount, total
 
 	def taxed_total(self, row):
@@ -163,12 +177,20 @@ class TaxCalculation:
 
 	def _add_tax(self, tax):
 		amounts, bases, totals = {}, {}, {}
+		inclusive = bool(cint(tax.get("included_in_print_rate"))) and tax.charge_type == "On Net Total"
 		for row in self.items:
 			base = self._base(tax, row)
-			bases[id(row)] = base
-			amounts[id(row)] = self._item_amount(tax, row, base)
-			previous = self.totals[-1][id(row)] if self.totals else as_decimal(row.net_amount)
-			totals[id(row)] = previous + amounts[id(row)]
+			if inclusive:
+				net_base, tax_amt = extract_tax_inclusive(base, self._rate(tax, row), self.currency)
+				bases[id(row)] = net_base
+				amounts[id(row)] = tax_amt
+				previous = self.totals[-1][id(row)] if self.totals else as_decimal(row.net_amount)
+				totals[id(row)] = previous
+			else:
+				bases[id(row)] = base
+				amounts[id(row)] = self._item_amount(tax, row, base)
+				previous = self.totals[-1][id(row)] if self.totals else as_decimal(row.net_amount)
+				totals[id(row)] = previous + amounts[id(row)]
 		self.amounts.append(amounts)
 		self.bases.append(bases)
 		self.totals.append(totals)

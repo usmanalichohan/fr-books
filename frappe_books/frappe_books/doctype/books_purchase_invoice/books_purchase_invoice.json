@@ -23,6 +23,8 @@
   "taxes",
   "totals_section",
   "net_total",
+  "additional_discount_percentage",
+  "additional_discount_amount",
   "total_taxes_and_charges",
   "discount_after_tax_amount",
   "base_grand_total",
@@ -179,6 +181,18 @@
    "is_virtual": 1,
    "label": "Discount",
    "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "additional_discount_percentage",
+   "fieldtype": "Percent",
+   "label": "Additional Discount Percentage"
+  },
+  {
+   "default": "0",
+   "fieldname": "additional_discount_amount",
+   "fieldtype": "Currency",
+   "label": "Additional Discount Amount"
   },
   {
    "depends_on": "eval:doc.conversion_rate != 1 && doc.base_grand_total",

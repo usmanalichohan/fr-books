@@ -11,6 +11,7 @@
   "account_head",
   "description",
   "rate",
+  "included_in_print_rate",
   "tax_amount",
   "total",
   "set_by_item_tax_template"
@@ -52,6 +53,12 @@
    "in_list_view": 1,
    "label": "Tax Rate",
    "read_only_depends_on": "eval:doc.set_by_item_tax_template"
+  },
+  {
+   "default": "0",
+   "fieldname": "included_in_print_rate",
+   "fieldtype": "Check",
+   "label": "Is this Tax included in Basic Rate?"
   },
   {
    "fieldname": "tax_amount",
